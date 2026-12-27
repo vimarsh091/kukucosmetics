@@ -99,25 +99,29 @@ function openEmail() {
   }
   
 
-  // <!-- faq  -->
-    $(document).ready(function () {
-      $(".acc-set > a").on("mouseenter", function () {
-        if (!$(this).hasClass("active")) {
-          // Reset all
-          $(".acc-set > a").removeClass("active");
-          $(".acc-set > a i").removeClass("fa-minus").addClass("fa-plus");
-          $(".acc content").slideUp(200);
-
-          // Activate hovered one
-          $(this).addClass("active");
-          $(this).find("i").removeClass("fa-plus").addClass("fa-minus");
-          $(this).siblings(".acc content").slideDown(200);
-        }
+  // Product accordion: click/tap and keyboard activation in addition to existing hover CSS.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".acc-set > a").forEach(function (toggle, index) {
+    const panel = toggle.parentElement.querySelector(".acc-content");
+    if (!panel) return;
+    if (!panel.id) panel.id = "product-panel-" + (index + 1);
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("aria-controls", panel.id);
+    toggle.setAttribute("aria-expanded", "false");
+    function change(event) {
+      event.preventDefault();
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll(".acc-set.is-expanded").forEach(function (item) {
+        item.classList.remove("is-expanded");
+        const control = item.querySelector(":scope > a");
+        if (control) control.setAttribute("aria-expanded", "false");
       });
-
-      $(".acc set").on("mouseleave", function () {
-        $(this).find("a").removeClass("active");
-        $(this).find("i").removeClass("fa-minus").addClass("fa-plus");
-        $(this).find(".acc content").slideUp(200);
-      });
+      toggle.parentElement.classList.toggle("is-expanded", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    toggle.addEventListener("click", change);
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key === " ") change(event);
     });
+  });
+});
