@@ -5,13 +5,14 @@ const root = path.resolve(__dirname, "..");
 
 const menuHtml = `
           <ul id="main-menu">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="./">Home</a></li>
             <li onclick="toggleSubmenu(event)">
               <a href="#">Products ▾</a>
               <ul>
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Face Care ▸</a>
                   <ul>
+                    <li><a href="product-face-care.html">All Face Care Products</a></li>
                     <li><a href="face-wash.html">Face Wash</a></li>
                     <li><a href="face-serum.html">Face Serum</a></li>
                     <li><a href="sunscreen-lotion.html">Sunscreen Lotion</a></li>
@@ -25,6 +26,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Hair Care ▸</a>
                   <ul>
+                    <li><a href="hair-care.html">All Hair Care Products</a></li>
                     <li><a href="shampoo.html">Shampoo</a></li>
                     <li><a href="conditioner.html">Conditioner</a></li>
                     <li><a href="hair-serum.html">Hair Serum</a></li>
@@ -34,6 +36,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Intimate Care ▸</a>
                   <ul>
+                    <li><a href="intimate-care.html">All Intimate Care Products</a></li>
                     <li><a href="lube-gel.html">Lube Gel</a></li>
                     <li><a href="menstrual-cup-lubricant.html">Menstrual Cup Lubricant</a></li>
                     <li><a href="intimate-foam-wash.html">Intimate Foam Wash</a></li>
@@ -53,6 +56,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Body Care ▸</a>
                   <ul>
+                    <li><a href="body-care.html">All Body Care Products</a></li>
                     <li><a href="body-wash.html">Body Wash</a></li>
                     <li><a href="body-spray.html">Body Spray</a></li>
                     <li><a href="body-sunscreen-spray.html">Body Sunscreen Spray</a></li>
@@ -63,6 +67,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Personal Care ▸</a>
                   <ul>
+                    <li><a href="personal-care.html">All Personal Care Products</a></li>
                     <li><a href="under-arm-roller.html">Underarm Roller</a></li>
                     <li><a href="underarms-whitening-serum.html">Underarm Whitening Serum</a></li>
                     <li><a href="foot-cream.html">Foot Cream</a></li>
@@ -72,6 +77,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Men's Grooming ▸</a>
                   <ul>
+                    <li><a href="mens-grooming.html">All Men’s Grooming Products</a></li>
                     <li><a href="beard-oil.html">Beard Oil</a></li>
                     <li><a href="beard-wash.html">Beard Wash</a></li>
                     <li><a href="beard-wax.html">Beard Wax (Strong Hold)</a></li>
@@ -80,6 +86,7 @@ const menuHtml = `
                 <li onclick="toggleSubmenu(event)">
                   <a href="#">Baby Care ▸</a>
                   <ul>
+                    <li><a href="baby-care.html">All Baby Care Products</a></li>
                     <li><a href="baby-cream.html">Baby Cream</a></li>
                     <li><a href="baby-lotion.html">Baby Lotion</a></li>
                     <li><a href="baby-shampoo.html">Baby Shampoo (Sulfate Free)</a></li>
@@ -105,7 +112,7 @@ const footerHtml = `
     <div class="footer-inner">
       <div class="footer-right">
         <div class="logo-img">
-          <a href="index.html"><img src="./image/KUKU COSMETICS (1).svg" alt="logo"></a>
+          <a href="./"><img src="./image/KUKU COSMETICS (1).svg" alt="logo"></a>
         </div>
         <div class="footer-content">
           <p>328 sahitya industrial park, kujad road bakrol - bujarang - dascroi, Ahmedabad-382430, Gujarat, India.</p>
@@ -122,13 +129,13 @@ const footerHtml = `
         <div class="footer-left-menu">
           <h6>Category</h6>
           <ul>
-            <li><a href="face-wash.html">Face care</a></li>
+            <li><a href="product-face-care.html">Face care</a></li>
             <li><a href="hair-care.html">Hair Care</a></li>
-            <li><a href="intimate-gel-wash.html">Intimate Care</a></li>
+            <li><a href="intimate-care.html">Intimate Care</a></li>
             <li><a href="body-care.html">Body Care</a></li>
             <li><a href="personal-care.html">Personal Care</a></li>
             <li><a href="mens-grooming.html">Men's Grooming</a></li>
-            <li><a href="baby-cream.html">Baby Care</a></li>
+            <li><a href="baby-care.html">Baby Care</a></li>
           </ul>
         </div>
         <div class="footer-left-menu">
@@ -145,13 +152,13 @@ const footerHtml = `
             <div class="location-img">
               <img src="./image/fi_542689.png" alt="mail">
             </div>
-            <a href="#" onclick="openEmail()">kukucosmetics25@gmail.com</a>
+            <a href="mailto:kukucosmetics25@gmail.com">kukucosmetics25@gmail.com</a>
           </div>
           <div class="location phone">
             <div class="location-img">
               <img src="./image/fi_152851.png" alt="phone">
             </div>
-            <a href="tel:8866915181">+91 8866915181</a>
+            <a href="tel:+918866915181">+91 8866915181</a>
           </div>
           <div class="location email">
             <div class="location-img">
@@ -402,6 +409,7 @@ function escapeHtml(value) {
 }
 
 const siteUrl = "https://kukucosmetics.com";
+const seoPageData = JSON.parse(fs.readFileSync(path.join(__dirname, "seo-page-data.json"), "utf8"));
 
 function getSeoMetadata(page) {
   const url = `${siteUrl}/${page.file}`;
@@ -455,9 +463,10 @@ function renderRange(range) {
 }
 
 function renderPage(page) {
-  const seo = getSeoMetadata(page);
+  const seo = seoPageData[page.file]?.seo || getSeoMetadata(page);
+  const seoExtra = seoPageData[page.file];
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -491,7 +500,7 @@ function renderPage(page) {
           <div class="header-content">
             <div class="logo-section">
               <div class="logo">
-                <a href="index.html" class="logo">
+                <a href="./" class="logo">
                   <img src="./image/colored_logo.png" alt="KUKU Cosmetics Logo">
                 </a>
               </div>
@@ -518,12 +527,13 @@ ${menuHtml}
     </header>
   </div>
   <main class="collection-page">
+    ${seoExtra?.breadcrumb || ""}
     <section class="collection-hero">
       <div class="container">
         <div class="collection-hero-inner">
           <div class="collection-hero-copy">
             <span class="collection-eyebrow">${escapeHtml(page.eyebrow)}</span>
-            <h1>${escapeHtml(page.title)}</h1>
+            <h1>${escapeHtml(seoExtra?.heading || page.title + " Manufacturer")}</h1>
             <h2>${escapeHtml(page.introTitle)}</h2>
             <p>${escapeHtml(page.intro)}</p>
             <ul class="collection-highlight-list">${renderList(page.highlights)}</ul>
@@ -576,11 +586,12 @@ ${menuHtml}
         </div>
       </div>
     </section>
+    ${seoExtra?.buyer || ""}
   </main>
   ${footerHtml}
-  <script src="./js/script.js"></script>
   <script src="./js/jquery.min.js"></script>
   <script type="text/javascript" src="./js/slick.min.js"></script>
+  <script src="./js/script.js"></script>
 </body>
 </html>
 `;
