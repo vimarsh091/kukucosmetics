@@ -1,0 +1,36 @@
+/* Production enhancements alongside the new brand presentation. */
+:root{color-scheme:light;--kuku-rose:#9a5656;--kuku-border:#ead8d4;--kuku-ink:#271f1d}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:Poppins,Arial,sans-serif}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9a5656;outline-offset:3px}
+#desktop-products-menu[data-open="true"],#desktop-products-toggle:focus-visible+#desktop-products-menu,#desktop-products-menu:focus-within{visibility:visible;opacity:1;transform:translate(-50%,0)}
+#desktop-products-menu[data-open="false"]{visibility:hidden;opacity:0}
+#desktop-products-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.kuku-cat-tab[aria-selected="true"]{background:linear-gradient(100deg,#b87c7c,#d4968f);border-color:#b87c7c;color:#fff;box-shadow:0 12px 28px -10px rgba(154,86,86,.45)}
+.kuku-cat-tab[aria-selected="true"] .kuku-cat-title,.kuku-cat-tab[aria-selected="true"] .kuku-cat-arrow,.kuku-cat-tab[aria-selected="true"] .kuku-cat-count{color:white}
+.kuku-cat-tab[aria-selected="false"]{background:#fffaf8;border-color:#ead8d4;color:#271f1d;box-shadow:none}
+.kuku-cat-tab[aria-selected="false"] .kuku-cat-title{color:#271f1d}.kuku-cat-tab[aria-selected="false"] .kuku-cat-arrow,.kuku-cat-tab[aria-selected="false"] .kuku-cat-count{color:#9a5656}
+.kuku-dot[aria-current="true"]{width:2rem;background:#b87c7c}.kuku-dot[aria-current="false"]{width:.625rem;background:#e2c5bf}
+.kuku-slider-pause{padding:.35rem .65rem;border-radius:1rem;border:1px solid var(--kuku-border);font-size:.75rem;color:var(--kuku-rose);background:white}
+.seo-breadcrumb{background:#fffaf8;border-bottom:1px solid var(--kuku-border);padding:12px 0;font-size:.8rem}
+.seo-breadcrumb .container,.seo-buyer-section .container{width:min(90%,1200px);margin:auto}
+.seo-breadcrumb ol{display:flex;align-items:center;gap:9px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.seo-breadcrumb ol li+li:before{content:"/";color:#a69690;margin-right:9px}
+.seo-breadcrumb a,.seo-inline-link a{color:var(--kuku-rose);text-decoration:underline;text-underline-offset:3px}
+.seo-buyer-section{padding:64px 0;background:linear-gradient(120deg,#fdf7f3,#f8e6e2);border-top:1px solid var(--kuku-border)}
+.seo-buyer-section h2{font-size:clamp(21px,2vw,30px);font-weight:600;color:var(--kuku-ink);line-height:1.35;margin:0 0 16px}
+.seo-buyer-section p{font-size:.94rem;color:#5b5250;line-height:1.8;margin:0 0 14px}
+.seo-buyer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.seo-buyer-grid>div{padding:30px;background:#fff;border:1px solid var(--kuku-border);border-radius:22px}
+.seo-link-list{list-style:none;display:grid;gap:9px;padding:0;margin:0}
+.seo-link-list a{display:block;padding:11px 14px;border:1px solid var(--kuku-border);border-radius:12px;color:var(--kuku-rose);font-size:.9rem;background:#fffaf8}
+.seo-link-list a:hover{background:#f8e6e2;border-color:var(--kuku-rose)}
+.kuku-combined-card{display:flex;flex-direction:column;background:white;border:1px solid var(--kuku-border);border-radius:22px;padding:18px;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.kuku-combined-card:hover{transform:translateY(-3px);box-shadow:0 15px 28px rgba(154,86,86,.12)}
+.kuku-combined-card>img{width:100%;height:220px;object-fit:contain;background:#fdf7f3;border-radius:16px}
+.kuku-combined-card-body{padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.kuku-combined-card h3{font-size:1.15rem;font-weight:600;color:var(--kuku-ink)}
+.kuku-combined-card p{font-size:.85rem;line-height:1.6;color:#5b5250}.kuku-card-link{color:var(--kuku-rose);font-weight:600;font-size:.85rem}
+.contact-hero-copy{padding:0 0 24px}.contact-hero-copy p{margin-top:12px}
+[data-reveal]{opacity:1;transform:none}html.kuku-motion [data-reveal]:not(.is-visible){opacity:0;transform:translateY(10px)}
+@media(max-width:767px){.seo-buyer-grid{grid-template-columns:1fr}.seo-buyer-grid>div{padding:23px}.seo-buyer-section{padding:42px 0}.seo-breadcrumb{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-reveal]{opacity:1!important;transform:none!important}}
