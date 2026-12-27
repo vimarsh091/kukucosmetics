@@ -597,6 +597,15 @@ ${menuHtml}
 `;
 }
 
+// The legacy template must never silently overwrite the combined brand presentation.
+// Keep its product definitions for migration reference; new pages should use the shared current theme.
+for (const page of pages) {
+  const destination = path.join(root, page.file);
+  if (fs.existsSync(destination) && fs.readFileSync(destination, "utf8").includes('data-kuku-design="combined-v1"')) {
+    console.error("Current combined design detected. Use the current HTML page as the template; legacy generation is disabled to preserve SEO and layout.");
+    process.exit(1);
+  }
+}
 for (const page of pages) {
   fs.writeFileSync(path.join(root, page.file), renderPage(page));
 }
